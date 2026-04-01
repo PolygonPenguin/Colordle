@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+        <meta name="msapplication-TileColor" content="#da532c">
+        <meta name="theme-color" content="#ffffff">
+        <link rel="stylesheet" href="style.css">
+        <title>Colordle</title>
+    </head>
+    <body>
+        <div class="titlecontainer">
+            <h1 class="title">Colordle</h1>
+            <span class="reload", draggable="false"></span>
+        </div>
+        <div class="wordleContainer">
+            <div class="guessContainer"  style="margin-bottom: 100px;">
+                <span class="letterContainer"  id="answer">
+                    
+                </span>
+                <span class="hexContainer letter" id="goal" style="width: 138.85px">Goal</span>
+            </div>
+            <div class="guessContainer" style="margin-bottom: 10px;">
+                <span class="hl"  id="input"></span>
+                <span class="hl"  id="answer2"></span>
+                <span style="width: 157px" span>
+            </div>
+            <div class="guessContainer">
+                <span class="letterContainer" id="g1b">
+                </span>
+                <span class="hexContainer">#</span>
+                <input class="hexContainer" id="guess1" type="text" maxlength="6" required  pattern="[A-Fa-f0-9]+" oninput="this.value = this.value.replace(/[^A-Fa-f0-9]/g, '')"/>
+            </div>
+            <div class="guessContainer">
+                <span class="letterContainer" id="g2b">
+                </span>
+                <span class="hexContainer">#</span>
+                <input class="hexContainer" id="guess2" type="text" required  disabled maxlength="6" pattern="[A-Fa-f0-9]+" oninput="this.value = this.value.replace(/[^A-Fa-f0-9]/g, '')" />
+            </div>
+            <div class="guessContainer">
+                <span class="letterContainer" id="g3b">
+                </span>
+                <span class="hexContainer">#</span>
+                <input class="hexContainer" id="guess3" type="text" required  disabled maxlength="6" pattern="[A-Fa-f0-9]+" oninput="this.value = this.value.replace(/[^A-Fa-f0-9]/g, '')" />
+            </div>
+            <div class="guessContainer">
+                <span class="hexContainer letter" id="score"></span>
+            </div>
+        </div>
+    </script>
+         <script>
+            let ar = Math.floor(Math.random()*256)
+            let ag = Math.floor(Math.random()*256)
+            let ab = Math.floor(Math.random()*256)
+            document.getElementById("guess1").focus()
+            let hex = "#"+ar.toString(16).padStart(2, "0")+ag.toString(16).padStart(2, "0")+ab.toString(16).padStart(2, "0")
+            console.log(hex)
+            document.getElementById("answer").style.backgroundColor = `rgb(${ar}, ${ag}, ${ab})`
+            document.getElementById("answer2").style.backgroundColor = `rgb(${ar}, ${ag}, ${ab})`
+            document.getElementById("input").style.backgroundColor = `rgb(${ar}, ${ag}, ${ab})`
+            document.getElementById("guess1").value = ""
+            document.getElementById("guess2").value = ""
+            document.getElementById("guess3").value = ""
+            document.getElementById("guess1").addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    event.target.value = event.target.value.padEnd(6, "0")
+                    document.getElementById("g1b").style.backgroundColor = "#"+event.target.value
+                    document.getElementById("input").style.backgroundColor = "#"+event.target.value
+                    event.target.disabled = true
+                    document.getElementById("guess2").disabled=false
+                    document.getElementById("guess2").focus()
+                    console.log("#"+event.target.value)
+                    let rd = Math.abs(ar-parseInt(event.target.value.slice(0, 2), 16))
+                    let gd = Math.abs(ag-parseInt(event.target.value.slice(2, 4), 16))
+                    let bd = Math.abs(ab-parseInt(event.target.value.slice(4, 6), 16))
+                    document.getElementById("g1b").innerHTML = `<span style="color: ${rd==0? "#ffdd00" :rd<=8 ?"#00cc33": rd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${gd==0? "#ffdd00" :gd<=8 ?"#00cc33": gd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${bd==0? "#ffdd00" :bd<=8 ?"#00cc33": bd<=16?"#99ff77" : "#ffffff"}">•</span>`
+                }
+            });
+            document.getElementById("guess2").addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    event.target.value = event.target.value.padEnd(6, "0")
+                    document.getElementById("g2b").style.backgroundColor = "#"+event.target.value
+                    document.getElementById("input").style.backgroundColor = "#"+event.target.value
+                    event.target.disabled = true
+                    document.getElementById("guess3").disabled=false
+                    document.getElementById("guess3").focus()
+                    console.log("#"+event.target.value)
+                    let rd = Math.abs(ar-parseInt(event.target.value.slice(0, 2), 16))
+                    let gd = Math.abs(ag-parseInt(event.target.value.slice(2, 4), 16))
+                    let bd = Math.abs(ab-parseInt(event.target.value.slice(4, 6), 16))
+                    document.getElementById("g2b").innerHTML = `<span style="color: ${rd==0? "#ffdd00" :rd<=8 ?"#00cc33": rd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${gd==0? "#ffdd00" :gd<=8 ?"#00cc33": gd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${bd==0? "#ffdd00" :bd<=8 ?"#00cc33": bd<=16?"#99ff77" : "#ffffff"}">•</span>`
+            
+                }
+            });
+            document.getElementById("guess3").addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    event.target.value = event.target.value.padEnd(6, "0")
+                    document.getElementById("g3b").style.backgroundColor = "#"+event.target.value
+                    document.getElementById("input").style.backgroundColor = "#"+event.target.value
+                    event.target.disabled = true
+                    console.log("#"+event.target.value)
+                    document.getElementById("goal").textContent = hex
+                    let rd = Math.abs(ar-parseInt(event.target.value.slice(0, 2), 16))
+                    let gd = Math.abs(ag-parseInt(event.target.value.slice(2, 4), 16))
+                    let bd = Math.abs(ab-parseInt(event.target.value.slice(4, 6), 16))
+                    score = Math.floor(((1-(rd+gd+bd)/255/3))**3*100)
+                    document.getElementById("g3b").innerHTML = `<span style="color: ${rd==0? "#ffdd00" :rd<=8 ?"#00cc33": rd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${gd==0? "#ffdd00" :gd<=8 ?"#00cc33": gd<=16?"#99ff77" : "#ffffff"}">•</span><span style="color: ${bd==0? "#ffdd00" :bd<=8 ?"#00cc33": bd<=16?"#99ff77" : "#ffffff"}">•</span>`
+                    document.getElementById("score").textContent = "Score: "+score.toString()
+                }
+            });
+            const image = document.getElementsByClassName('reload')[0];
+
+            image.addEventListener('click', function(event) {
+                event.preventDefault();
+                location.reload();
+            });
+        </script>
+    </body>
+</html>

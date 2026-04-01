@@ -1,0 +1,111 @@
+@font-face {
+    font-family: nyt;
+    src: url(nyt-karnak.ttf);
+  }
+@font-face {
+    font-family: frank;
+    src: url(franklin.ttf);
+  }
+  @font-face {
+    font-family: frnk;
+    src: url(franklin-small.ttf);
+  }
+body {
+    background-color: #121213;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Ensure the body takes the full height of the viewport */
+    margin: 0; /* Remove default margin */
+}
+
+.guessContainer {
+    margin-left: auto;
+    margin-bottom: 50px;
+    width: 100%;
+    height: 14.525%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+input {
+  all: unset;
+  width: 120px;
+}
+.hexContainer {
+    color: white;
+    font-family: frank, Arial, Helvetica, sans-serif;
+    font-size: 31px;
+}
+.wordleContainer {
+    margin: auto;
+    width: 350px;
+    height: 420px;
+    margin-top: 46px;
+    margin-bottom: 40px;
+}
+.letterContainer {
+    -webkit-text-stroke-width: 2px; /* Specify the width of the outline */
+    -webkit-text-stroke-color: black; /* Specify the color of the outline */
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    color: white;
+    background-color: #121213;
+    border: 2px solid #3A3A3C;
+    font-size: 35px;
+    width: 20%;
+    height: 100%;
+    margin: 2.5px;
+    margin-bottom: 3.5px;
+    margin-right: 20px;
+    font-family: monospace;
+    user-select: none;
+}
+.hl {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    color: white;
+    background-color: #000000;
+    font-size: 35px;
+    width: 10%;
+    height: 50%;
+    margin: 0px;
+    margin-bottom: 0px;
+    font-family: monospace;
+    user-select: none;
+}
+
+.guess {
+    color: #717172;
+}
+
+.title {
+    letter-spacing: 1px;
+    align-self: center;
+    user-select: none;
+    font: 100 36px nyt, Georgia;
+    color: white;
+    text-align: center; /* Center the text horizontally */
+    padding-top: 12px; /* Adjust the margin-top as needed */
+    padding-bottom: 10px;
+    transform: scale(0.75, 1);
+    margin: 0;
+    
+}
+.titlecontainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #3A3A3C;
+}
+.reload {
+    position: absolute;
+    right: 20px;
+    height: 29px;
+    width: 29px;
+    background-image: url("reload.png");
+    background-size: cover;
+}
